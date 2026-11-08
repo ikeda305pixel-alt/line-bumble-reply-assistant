@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LINE & Bumble AI返信アシスタント</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="logo-group">
+      <span class="icon-bubble">💬</span>
+      <div>
+        <h1>LINE & Bumble 返信アシスタント</h1>
+        <p class="subtitle">未返信チャットの自動検知 & ワンクリック返信</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>AI エンジン設定</h2>
+
+      <div class="field">
+        <label for="provider">利用するAI</label>
+        <select id="provider">
+          <option value="mock">🎯 スマートモック (APIキー不要・今すぐ利用可能)</option>
+          <option value="gemini">✨ Google Gemini API (gemini-2.5-flash)</option>
+          <option value="openai">🤖 OpenAI API (gpt-4o-mini)</option>
+        </select>
+      </div>
+
+      <div class="field" id="geminiKeyRow">
+        <label for="geminiApiKey">Gemini API Key</label>
+        <input type="password" id="geminiApiKey" placeholder="AIzaSy..." />
+      </div>
+
+      <div class="field" id="openAiKeyRow">
+        <label for="openAiApiKey">OpenAI API Key</label>
+        <input type="password" id="openAiApiKey" placeholder="sk-..." />
+      </div>
+
+      <div class="field">
+        <label for="tone">返信トーン</label>
+        <select id="tone">
+          <option value="balanced">⚖️ バランス型 (共感＋質問＋ユーモア＋お誘い)</option>
+          <option value="friendly">✨ 親しみやすい (フレンドリー・好感度重視)</option>
+          <option value="humorous">😄 ユーモア・笑い (会話が盛り上がるトーン)</option>
+          <option value="date_invite">☕ デート・お茶お誘い (自然に次のステップへ)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>動作制御</h2>
+
+      <label class="toggle-row">
+        <span>選択肢クリックで即座に送信 (OFF時は下書き挿入)</span>
+        <input type="checkbox" id="autoSend" checked />
+      </label>
+
+      <label class="toggle-row">
+        <span>未返信メッセージがある時だけ返信案を表示</span>
+        <input type="checkbox" id="onlyUnreplied" checked />
+      </label>
+    </section>
+
+    <div class="status-msg" id="statusMsg"></div>
+
+    <footer class="footer">
+      <span>💡 LINEまたはBumbleを開くと右下に自動で返信案が表示されます。直に手入力したい場合は「✍️ 直に入力する」ボタンでいつでも通常入力できます。</span>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

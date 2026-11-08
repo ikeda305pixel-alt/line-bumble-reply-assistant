@@ -1,0 +1,12 @@
+{
+  "name": "line-bumble-reply-assistant",
+  "version": "1.0.0",
+  "description": "AI Smart Reply Assistant for LINE & Bumble with one-click option selection and auto-send (Gemini / OpenAI / Mock)",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

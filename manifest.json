@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "LINE & Bumble AI自動返信アシスタント",
+  "version": "1.0.0",
+  "description": "LINEやBumbleのトーク履歴からAI（Gemini / OpenAI / モック）が返信案を4つ自動作成し、選択肢をクリックするだけで自動入力・送信します。",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "*://*.bumble.com/*",
+    "*://*.line.me/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.openai.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "LINE & Bumble AI返信アシスタント",
+    "default_popup": "src/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.bumble.com/*",
+        "*://*.line.me/*"
+      ],
+      "js": [
+        "src/llm-client.js",
+        "src/dom-adapter.js",
+        "src/content.js"
+      ],
+      "css": ["src/content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
